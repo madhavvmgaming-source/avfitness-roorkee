@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AV Fitness Roorkee</title>
+<meta name="claude:search" content="Animated website for AV Fitness, a unisex gym in Azad Nagar, Roorkee. Bright yellow page with bouncing weight plates, opening hours, Google reviews, phone number, directions and a barbell visitors can load and lift. Gym landing page, fitness club homepage.">
+<meta name="description" content="AV Fitness is a unisex gym in Azad Nagar, Roorkee. Open every day, 5–11 AM and 3–11 PM. Call 099127 33558.">
+<meta name="theme-color" content="#ffc91f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--yel:#ffc91f;--red:#d8232a;--blue:#1b46c2;--grn:#12804a;--ink:#17140f;--chalk:#f6f6f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--yel);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big{font-weight:850;font-stretch:118%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:clamp(23px,2.3vw,29px)}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:#fff;font:700 17px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(1px)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+
+header{position:sticky;top:0;z-index:9;background:var(--yel);padding:0 max(5vw,18px)}
+header .in{display:flex;align-items:center;gap:26px;height:64px}
+header b{font-weight:900;font-stretch:120%;font-size:20px;margin-right:auto;white-space:nowrap}
+header a{text-decoration:none;font-weight:600;padding:10px 0}
+header nav{display:flex;gap:26px}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header .btn{min-height:44px;padding:0 18px;font-size:16px;font-weight:700}
+
+.hero{position:relative;height:calc(100svh - 64px);min-height:560px;max-height:860px;overflow:hidden}
+.floor{position:absolute;inset:auto 0 0;height:13%;background:var(--ink)}
+.hero .in{position:relative;z-index:3;padding:clamp(28px,7vh,84px) max(5vw,18px) 0;max-width:calc(1240px + 10vw)}
+h1{font-size:clamp(44px,6.2vw,92px);font-weight:900;line-height:.95}
+h1 span{display:block}
+.lead{max-width:30ch;font-size:clamp(18px,1.6vw,21px);margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.now{display:flex;align-items:center;gap:10px;margin-top:22px;font-weight:650}
+.now i{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
+.now.open i{background:var(--grn);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #12804a99}80%,to{box-shadow:0 0 0 14px #12804a00}}
+.plate{position:absolute;bottom:13%;width:var(--d);height:var(--d);will-change:transform}
+.plate svg{display:block;width:100%;height:100%;overflow:visible}
+#p1{--d:min(44vw,70vh,600px);right:-2vw;z-index:2}
+#p2{--d:min(22vw,34vh,300px);right:calc(-2vw + min(37vw,59vh,505px));z-index:1}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.pt{font:900 37px Archivo,Arial,sans-serif;font-stretch:120%;letter-spacing:5px;fill:#fff}
+
+.tape{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0}
+.tape div{display:inline-flex;animation:tape 26s linear infinite}
+.tape span{font-weight:800;font-stretch:118%;font-size:22px;padding-right:56px}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+.why{background:var(--chalk)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:44px}
+.tri svg{display:block;width:100%;border-radius:8px;margin-bottom:20px}
+.tri p{margin-top:8px;max-width:38ch}
+.stack{animation:lift 3.4s cubic-bezier(.5,0,.3,1) infinite}
+.grip{animation:pull 3.4s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes lift{0%,12%,92%,to{transform:none}42%,55%{transform:translateY(-74px)}}
+@keyframes pull{0%,12%,92%,to{transform:none}42%,55%{transform:translateY(74px)}}
+.cab{animation:cab 3.4s cubic-bezier(.5,0,.3,1) infinite;transform-origin:0 58px}
+@keyframes cab{0%,12%,92%,to{transform:none}42%,55%{transform:scaleY(1.88)}}
+.cas{animation:cas 3.4s cubic-bezier(.5,0,.3,1) infinite;transform-origin:0 58px}
+@keyframes cas{0%,12%,92%,to{transform:none}42%,55%{transform:scaleY(.464)}}
+.hand{transform-origin:200px 170px;animation:spin 6s steps(60) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hop{animation:hop 4s ease-in-out infinite}
+@keyframes hop{0%,16%,to{transform:none}8%{transform:translateY(-16px)}}
+
+.load{background:#fff}
+.lg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.lg p{max-width:46ch;margin-top:12px}
+.kg{font-size:clamp(60px,9vw,120px);font-variant-numeric:tabular-nums;line-height:.9}
+.kg small{font-size:.35em;margin-left:.15em}
+#bar{display:block;width:100%;max-height:430px;margin:14px 0 24px;touch-action:manipulation}
+.pads{display:flex;flex-wrap:wrap;gap:12px}
+.pads .btn{border-color:transparent}
+.pads .btn.line{border-color:var(--ink)}
+
+.hours{background:var(--blue);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.two .big{font-size:clamp(38px,7.6vw,100px);white-space:nowrap}
+.day{position:relative;margin-top:56px;height:64px;background:#12308a;border-radius:6px}
+.day u{position:absolute;top:0;bottom:0;background:var(--yel);border-radius:6px;transform-origin:left}
+.seen .day u{animation:fill 1s cubic-bezier(.2,.8,.2,1) both}
+.seen .day u+u{animation-delay:.35s}
+@keyframes fill{from{transform:scaleX(0)}}
+#roll{position:absolute;top:4px;width:56px;height:56px;margin-left:-28px;left:0;transition:left 2s cubic-bezier(.3,.1,.2,1)}
+#roll svg{display:block;transition:transform 2s cubic-bezier(.3,.1,.2,1)}
+.tick{display:flex;justify-content:space-between;margin-top:10px;font-size:15px}
+.note{margin-top:26px;max-width:60ch}
+
+.rev{background:var(--red);color:#fff}
+.score{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+.score .big{font-size:clamp(110px,19vw,250px);line-height:.82;font-variant-numeric:tabular-nums;margin-bottom:22px}
+.stars{display:flex;gap:6px;margin-bottom:10px}
+.stars svg{width:34px}
+.seen .stars svg{animation:pop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(var(--i)*.12s)}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+blockquote{margin:0;padding:26px 0;border-top:2px solid #ffffff66}
+blockquote:first-child{padding-top:0;border:0}
+blockquote p{font-size:clamp(20px,2.1vw,27px);line-height:1.35;font-weight:600}
+cite{display:block;margin-top:10px;font-style:normal}
+
+.visit{background:var(--yel);padding-bottom:0}
+.vg{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,70px);align-items:end}
+.tel{display:inline-block;font-size:clamp(33px,6vw,80px);text-decoration:none;white-space:nowrap;margin-top:18px}
+.tel:hover{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:8px}
+address{font-style:normal;font-size:19px}
+.end{position:relative;height:150px;margin:60px calc(-1*max(5vw,18px)) 0;overflow:hidden}
+.end div{position:absolute;bottom:0;width:130px;left:0;animation:cross 15s linear infinite}
+.end div svg{display:block;animation:turn 3.6s linear infinite}
+@keyframes cross{from{transform:translateX(-140px)}to{transform:translateX(100vw)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+footer{background:var(--ink);color:#fff;padding:26px max(5vw,18px)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+
+/* Text is always readable; the entrance only slides it. */
+.up{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .up:not(.seen){transform:translateY(46px)}
+
+@media(max-width:820px){
+ header nav{display:none}
+ .hero{height:auto;min-height:0;max-height:none;padding-bottom:min(92vw,520px)}
+ .floor{height:56px}
+ .plate{bottom:56px}
+ #p1{--d:min(74vw,430px);right:-7vw}
+ #p2{--d:min(44vw,260px);right:calc(-7vw + min(61vw,355px))}
+ .tri,.score,.vg{grid-template-columns:minmax(0,1fr)}
+ .tri{gap:44px}.tri svg{max-height:340px}
+}
+@media(max-width:480px){.two{grid-template-columns:1fr}.two .big{font-size:56px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}.js .up:not(.seen){transform:none}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <b>AV Fitness</b>
+ <nav aria-label="Main"><a href="#gym">The gym</a><a href="#hours">Hours</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+ <a class="btn" href="tel:+919912733558">Call the gym</a>
+</div></header>
+
+<main>
+<section class="hero" id="hero">
+ <div class="in">
+  <h1><span>AV Fitness</span><span>Unisex Gym</span></h1>
+  <p class="lead">Azad Nagar, Roorkee. Open every day, early morning and evening.</p>
+  <div class="cta">
+   <a class="btn" href="tel:+919912733558">Call 099127 33558</a>
+   <a class="btn line" data-map href="#visit">Get directions</a>
+  </div>
+  <p class="now" id="now"><i></i><span>Open 5–11 AM and 3–11 PM</span></p>
+ </div>
+ <div class="floor"></div>
+ <div class="plate" id="p2" aria-hidden="true"></div>
+ <div class="plate" id="p1" aria-hidden="true"></div>
+ <canvas id="dust" aria-hidden="true"></canvas>
+</section>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="band why" id="gym"><div class="in">
+ <h2 class="up">What members notice first</h2>
+ <div class="tri">
+  <div class="up">
+   <svg viewBox="0 0 400 340" aria-hidden="true"><rect width="400" height="340" fill="#1b46c2"/><path d="M0 290h400v50H0z" fill="#12308a"/>
+    <path d="M92 40h216v18H92zM92 40h16v254H92zM204 40h16v254h-16z" fill="#17140f"/><path d="M92 40h216v5H92z" fill="#fff" opacity=".35"/>
+    <path d="M124 58v232M188 58v232" stroke="#c9d2e6" stroke-width="5"/>
+    <rect class="cas" x="154" y="58" width="4" height="138" fill="#fff"/><rect class="cab" x="286" y="58" width="4" height="84" fill="#fff"/>
+    <g id="fixed"></g><g class="stack" id="moving"></g>
+    <g class="grip"><path d="M288 140l-34 26h68z" fill="none" stroke="#fff" stroke-width="5"/><rect x="238" y="162" width="100" height="14" rx="7" fill="#ffc91f"/></g>
+    <circle cx="156" cy="50" r="15" fill="#c9d2e6"/><circle cx="288" cy="50" r="15" fill="#c9d2e6"/><circle cx="156" cy="50" r="5" fill="#17140f"/><circle cx="288" cy="50" r="5" fill="#17140f"/>
+    <path d="M78 284h156v12H78z" fill="#17140f"/></svg>
+   <h3>Good machines</h3><p>Reviewers recommend the gym for its machines and call the equipment good.</p>
+  </div>
+  <div class="up">
+   <svg viewBox="0 0 400 340" aria-hidden="true"><rect width="400" height="340" fill="#d8232a"/><circle cx="222" cy="194" r="122" fill="#a5151b"/>
+    <path d="M182 20h36v44h-36z" fill="#17140f"/><path d="M174 14h52v18h-52z" fill="#ffc91f"/><path d="M286 62l20 20-18 18-20-20z" fill="#17140f"/>
+    <circle cx="200" cy="170" r="122" fill="#17140f"/><path d="M200 48a122 122 0 0 0-122 122h8A114 114 0 0 1 200 56z" fill="#fff" opacity=".5"/><circle cx="200" cy="170" r="101" fill="#f6f6f2"/>
+    <g id="dial"></g><path d="M200 170V69A101 101 0 0 1 287.500 220.500z" fill="#ffc91f"/>
+    <g class="hand"><path d="M197 192h6l-1-108h-4z" fill="#d8232a"/></g><circle cx="200" cy="170" r="10" fill="#17140f"/></svg>
+   <h3>Experienced trainers</h3><p>Members say the trainers guide them towards the goals they came in with.</p>
+  </div>
+  <div class="up">
+   <svg viewBox="0 0 400 340" aria-hidden="true"><rect width="400" height="340" fill="#ffc91f"/><path d="M0 284h400v56H0z" fill="#e0a500"/>
+    <path d="M58 96h14v200H58zM328 96h14v200h-14z" fill="#17140f"/><path d="M44 158h312v13H44zM44 262h312v13H44z" fill="#17140f"/><path d="M44 158h312v4H44zM44 262h312v4H44z" fill="#fff" opacity=".35"/>
+    <g id="rack"></g></svg>
+   <h3>Space, kept in order</h3><p>“Quite spacious, neatly arranged and maintained,” as one member puts it.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band load"><div class="in">
+ <div class="lg up"><div><h2>Load the bar</h2><p>Add plates in pairs, then lift. The heavier it gets, the more the bar bends.</p></div>
+  <div class="big kg" aria-live="polite"><span id="kg">100</span><small>kg</small></div></div>
+ <svg id="bar" viewBox="0 0 760 330" role="img" aria-label="A barbell loaded with coloured weight plates">
+  <path d="M0 292h760v38H0z" fill="#17140f"/><path d="M0 292h760v5H0z" fill="#4a453c"/>
+  <ellipse id="shL" cy="297" ry="5" cx="110" rx="90" fill="#000"/><ellipse id="shR" cy="297" ry="5" cx="650" rx="90" fill="#000"/>
+  <path id="shaft" fill="none" stroke="#8b93a0" stroke-width="9"/><path id="shine" fill="none" stroke="#e6eaf0" stroke-width="2.500"/>
+  <g id="gL"></g><g id="gR"></g>
+ </svg>
+ <div class="pads" id="pads">
+  <button class="btn" id="liftb">Lift</button><button class="btn line" id="strip">Clear the bar</button>
+ </div>
+</div></section>
+
+<section class="band hours" id="hours"><div class="in up">
+ <h2>Open twice a day, seven days a week</h2>
+ <div class="two"><div><p>Morning</p><p class="big">5–11 AM</p></div><div><p>Evening</p><p class="big">3–11 PM</p></div></div>
+ <div class="day" aria-hidden="true"><u style="left:20.833%;width:25%"></u><u style="left:62.5%;width:33.333%"></u><div id="roll"></div></div>
+ <div class="tick" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
+ <p class="note" id="note">The plate marks the time in Roorkee right now. Hours can change on public holidays, so call first.</p>
+</div></section>
+
+<section class="band rev" id="reviews"><div class="in score up">
+ <div><p class="big" id="score">4.9</p><div class="stars" id="stars" role="img" aria-label="Rated 4.9 out of 5"></div><p>From 22 Google reviews</p></div>
+ <div>
+  <blockquote><p>“Amazing experience. Overall best gym in Roorkee”</p><cite>Akshita Dhiman</cite></blockquote>
+  <blockquote><p>“I have been working out here for couple of weeks, really like the environment and aesthetic of the gym.”</p><cite>Abhishek Rawat</cite></blockquote>
+  <blockquote><p>“…you can achieve your desired fitness goals under the guidance of experienced trainers”</p><cite>Parikshit Singh</cite></blockquote>
+  <blockquote><p>“Great spacious gym, good environment and equipment must visit.”</p><cite>Google review</cite></blockquote>
+ </div>
+</div></section>
+
+<section class="band visit" id="visit"><div class="in">
+ <div class="vg up">
+  <div><h2>Come and see the gym</h2><a class="big tel" href="tel:+919912733558">099127 33558</a></div>
+  <div><address>777, on road, Azad Nagar, Rajendra Nagar, Roorkee, Shafipur, Uttarakhand 247667</address>
+   <p style="margin-top:8px">Plus code: VV9G+88 Roorkee</p>
+   <div class="cta"><a class="btn" data-map href="#visit">Open in Google Maps</a></div></div>
+ </div></div>
+ <div class="end" aria-hidden="true"><div id="endp"></div></div>
+</section>
+</main>
+<footer><div class="in"><span>AV Fitness Unisex Gym, Roorkee</span><span>Every day, 5–11 AM and 3–11 PM</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.documentElement.classList.add('js');
+
+all('[data-map]').forEach(a=>{a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('AV FITNESS UNISEX GYM, Azad Nagar, Roorkee, Uttarakhand 247667');a.target='_blank';a.rel='noopener'});
+
+/* ---------- plate drawing ---------- */
+let n=0;
+const plate=(c,dark,kg)=>{const i='pl'+n++;return `<svg viewBox="0 0 400 400"><defs>
+<path id="${i}a" d="M69 200a131 131 0 0 1 262 0"/><path id="${i}b" d="M43 200a157 157 0 0 0 314 0"/>
+<linearGradient id="${i}g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
+<circle cx="200" cy="200" r="200" fill="${dark}"/><circle cx="200" cy="200" r="190" fill="${c}"/><circle cx="200" cy="200" r="104" fill="${dark}"/><circle cx="200" cy="200" r="97" fill="${c}"/>
+<circle cx="200" cy="200" r="195" fill="url(#${i}g)"/>
+<g class="rot" style="transform-origin:200px 200px"><text class="pt" text-anchor="middle"><textPath href="#${i}a" startOffset="50%">AV FITNESS</textPath></text><text class="pt" text-anchor="middle"><textPath href="#${i}b" startOffset="50%">ROORKEE</textPath></text>
+<text x="135" y="210" class="pt" style="font-size:27px;letter-spacing:0;font-stretch:100%" text-anchor="middle">${kg}</text><text x="265" y="210" class="pt" style="font-size:27px;letter-spacing:0;font-stretch:100%" text-anchor="middle">KG</text>
+${[0,60,120,180,240,300].map(a=>`<circle cx="200" cy="162" r="4" fill="#5d6470" transform="rotate(${a+30} 200 200)"/>`).join('')}</g>
+<circle cx="200" cy="200" r="31" fill="#aeb6c2"/><path d="M169 200a31 31 0 0 1 31-31v7a24 24 0 0 0-24 24z" fill="#fff"/><circle cx="200" cy="200" r="19" fill="#17140f"/></svg>`};
+$('#p1').innerHTML=plate('#d8232a','#98141a',25);
+$('#p2').innerHTML=plate('#1b46c2','#102c80',20);
+$('#roll').innerHTML=plate('#d8232a','#98141a',25);
+$('#endp').innerHTML=plate('#12804a','#0a5530',10);
+
+/* ---------- hero: plates drop, bounce, throw chalk, then roll with scroll ---------- */
+const cv=$('#dust'),cx=cv.getContext('2d'),hero=$('#hero');let bits=[],W,H;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+size();addEventListener('resize',size);
+const drops=[{e:$('#p2'),delay:150,dir:-1},{e:$('#p1'),delay:620,dir:1}].map(o=>({...o,y:still?0:-1500,v:0,r:o.e.querySelector('.rot'),rest:still,tilt:o.dir*-38}));
+const puff=(o,p)=>{const x=o.e.offsetLeft+o.e.offsetWidth/2,y=o.e.offsetTop+o.e.offsetHeight;
+ for(let i=0;i<46*p;i++){const s=Math.random()<.5?-1:1;bits.push({x:x+s*Math.random()*40,y,vx:s*(60+Math.random()*420)*p,vy:-Math.random()*190*p,r:3+Math.random()*13*p,l:1})}};
+let t0=performance.now(),last=t0,shake=0;
+const frame=t=>{
+ const dt=Math.min((t-last)/1000,.033);last=t;let busy=false;
+ const sc=Math.min(scrollY,H);
+ for(const o of drops){
+  if(!o.rest){busy=true;if(t-t0>o.delay){o.v+=5200*dt;o.y+=o.v*dt;
+   if(o.y>=0){o.y=0;const p=Math.min(o.v/3400,1);if(o.v>260){puff(o,p);shake=9*p}o.v*=-.34;if(Math.abs(o.v)<170){o.v=0;o.rest=true}}}}
+  const x=o.dir*sc*(o.dir>0?.55:.3),a=x/(o.e.offsetWidth/2)*57.3;
+  o.e.style.transform=`translate(${x}px,${o.y}px)`;
+  o.r.style.transform=`rotate(${a+(o.dir>0?-12:14)}deg)`;
+ }
+ shake*=.86;hero.style.transform=shake>.3?`translateY(${Math.sin(t/14)*shake}px)`:'';if(shake>.3)busy=true;
+ cx.clearRect(0,0,W,H);
+ bits=bits.filter(b=>b.l>0);
+ for(const b of bits){b.l-=dt*1.15;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=.955;b.vy=b.vy*.96+14*dt;b.r+=dt*16;
+  cx.globalAlpha=Math.max(b.l,0)*.6;cx.fillStyle='#fff';cx.beginPath();cx.arc(b.x,b.y,b.r,0,7);cx.fill()}
+ cx.globalAlpha=1;
+ if(busy||bits.length)requestAnimationFrame(frame);else run=false;
+};
+let run=true;requestAnimationFrame(frame);
+if(!still)addEventListener('scroll',()=>{if(!run&&scrollY<H+80){run=true;last=performance.now();requestAnimationFrame(frame)}},{passive:true});
+
+/* ---------- moving strip ---------- */
+const words=['Open 7 days','5–11 AM','3–11 PM','Unisex gym','Azad Nagar, Roorkee','Rated 4.9 on Google'];
+$('#tape').innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+/* ---------- illustrations ---------- */
+const slab=(y,c)=>`<rect x="114" y="${y}" width="84" height="16" rx="2" fill="${c}"/><rect x="114" y="${y}" width="84" height="4" rx="2" fill="#fff" opacity=".6"/>`;
+$('#moving').innerHTML=[0,1].map(i=>slab(194+i*18,'#ffc91f')).join('');
+$('#fixed').innerHTML=[2,3,4].map(i=>slab(194+i*18,'#c9d2e6')).join('');
+$('#dial').innerHTML=[...Array(12)].map((_,i)=>`<rect x="197" y="76" width="6" height="${i%3?10:20}" fill="#17140f" transform="rotate(${i*30} 200 170)"/>`).join('');
+$('#rack').innerHTML=[158,262].flatMap((y,r)=>[0,1,2].map(i=>{const h=r?56+i*8:36+i*8,x=84+i*84,c=['#d8232a','#1b46c2','#12804a'][(i+r)%3];
+ return `<g class="hop" style="animation-delay:${(r*3+i)*.22}s"><rect x="${x+14}" y="${y-h/2-5}" width="36" height="10" fill="#777f8c"/>${[0,42].map(k=>`<rect x="${x+k}" y="${y-h}" width="22" height="${h}" rx="5" fill="${c}"/><rect x="${x+k+3}" y="${y-h+4}" width="5" height="${h-8}" rx="2" fill="#fff" opacity=".4"/>`).join('')}</g>`})).join('');
+
+/* ---------- load the bar: ends are a spring-mass hung from the grip ---------- */
+const kinds={25:['#d8232a',34],20:['#1b46c2',28],15:['#ffc91f',22],10:['#12804a',16]},FL=292,R=88;
+let load=[25,15],shown=100,grip=FL-R,gv=0,end=grip,ev=0,lifting=0,going=false,lt=0;
+$('#pads').insertAdjacentHTML('afterbegin',Object.entries(kinds).reverse().map(([k,[c]])=>`<button class="btn" data-k="${k}" style="background:${c};color:${k==15?'#17140f':'#fff'}">+ ${k} kg</button>`).join(''));
+const used=()=>load.reduce((s,k)=>s+kinds[k][1]+3,0),total=()=>20+2*load.reduce((s,k)=>s+k,0);
+const build=()=>{
+ let x=0,s=`<rect x="0" y="-8" width="172" height="16" rx="3" fill="#b4bcc8"/><rect x="0" y="-6" width="172" height="4" fill="#fff" opacity=".7"/><rect x="-9" y="-15" width="11" height="30" rx="2" fill="#7b8390"/>`;
+ load.forEach((k,i)=>{const [c,w]=kinds[k];s+=`<g ${i===load.length-1?'class="new"':''}><rect x="${x+4}" y="${-R}" width="${w}" height="${2*R}" rx="6" fill="${c}"/><rect x="${x+4}" y="${-R}" width="${w}" height="16" rx="6" fill="#fff" opacity=".35"/><rect x="${x+4}" y="${R-34}" width="${w}" height="34" rx="6" fill="#000" opacity=".22"/></g>`;x+=w+3});
+ $('#gL').innerHTML=$('#gR').innerHTML=s;
+ all('#pads [data-k]').forEach(b=>b.disabled=used()+kinds[b.dataset.k][1]>164);
+ $('#strip').disabled=!load.length;
+};
+const draw=()=>{const a=(end-grip)*.16;
+ $('#gL').setAttribute('transform',`translate(196 ${end}) scale(-1 1) rotate(${a})`);$('#gR').setAttribute('transform',`translate(564 ${end}) rotate(${a})`);
+ const d=o=>`M196 ${end+o}Q290 ${grip+o} 380 ${grip+o}T564 ${end+o}`.replace(/T.*/,`Q470 ${grip+o} 564 ${end+o}`);
+ $('#shaft').setAttribute('d',d(0));$('#shine').setAttribute('d',d(-2.5));
+ const h=Math.max(0,FL-R-end);for(const s of ['#shL','#shR'])$(s).setAttribute('opacity',Math.max(.1,.6-h/200));
+ $('#kg').textContent=Math.round(shown)};
+const phys=t=>{const dt=Math.min((t-lt)/1000,.03)/4;lt=t;
+ const rest=FL-(load.length?R:10),heavy=total()/320;
+ const goal=lifting&&t-lifting<2300?96:rest;if(lifting&&t-lifting>=2300){lifting=0;$('#liftb').disabled=false}
+ for(let i=0;i<4;i++){
+  gv+=((goal-grip)*(lifting?42:150)-gv*(lifting?11:14))*dt;grip+=gv*dt;
+  const k=900-heavy*480;ev+=((grip-end)*k+heavy*15000*(end<rest-1?1:0)-ev*5.500)*dt;end+=ev*dt;
+  if(end>rest){end=rest;ev*=-.3}
+  if(!lifting&&grip>rest){grip=rest;gv*=-.25}
+ }
+ shown+=(total()-shown)*.16;draw();
+ if(lifting||Math.abs(gv)+Math.abs(ev)>.6||Math.abs(goal-grip)+Math.abs(end-grip)>.4||Math.abs(total()-shown)>.3)requestAnimationFrame(phys);
+ else{going=false;grip=end=rest;shown=total();draw()}};
+const wake=()=>{
+ if(still){shown=total();grip=end=FL-(load.length?R:10);draw();return}
+ if(!going){going=true;lt=performance.now();requestAnimationFrame(phys)}};
+$('#pads').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){load.push(+b.dataset.k);build();
+  if(!still)all('.new').forEach(g=>g.animate([{transform:'translateX(150px)',opacity:0},{transform:'translateX(-3px)',opacity:1,offset:.8},{transform:'none'}],{duration:380,easing:'ease-in'}))}
+ else if(b.id==='strip'){load=[];build()}
+ else if(still){grip=end=grip>150?96:FL-(load.length?R:10);draw();return}
+ else{lifting=performance.now();b.disabled=true}
+ wake()});
+build();draw();
+
+/* ---------- hours, live in Roorkee time ---------- */
+const clock=()=>{
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const m=+p.hour*60+ +p.minute,open=(m>=300&&m<660)||(m>=900&&m<1380);
+ $('#now').classList.toggle('open',open);
+ $('#now span').textContent=open?`Open now, until ${m<660?'11 AM':'11 PM'}`:`Closed now, opens at ${m<300||m>=1380?'5 AM':'3 PM'}`;
+ if(p.day==='25'&&p.month==='12')$('#note').textContent='Today is Christmas Day, so hours might differ. Call before you come.';
+ return m/1440};
+clock();
+const roll=()=>{const f=clock(),w=$('.day').clientWidth;$('#roll').style.left=`clamp(28px,${f*100}%,calc(100% - 28px))`;$('#roll svg').style.transform=`rotate(${f*w/28*57.3}deg)`};
+setInterval(()=>$('#hours .up').classList.contains('seen')?roll():clock(),30000);
+
+/* ---------- reviews ---------- */
+$('#stars').innerHTML=[0,1,2,3,4].map(i=>`<svg style="--i:${i}" viewBox="0 0 24 24"><path fill="#ffc91f" d="M12 1l3.300 7.200 7.700.900-5.700 5.300 1.500 7.800L12 18.300 5.200 22.200l1.500-7.800L1 9.100l7.700-.900z"/></svg>`).join('');
+const count=()=>{const s=performance.now(),go=t=>{const k=Math.min((t-s)/1300,1);$('#score').textContent=(4.9*(1-(1-k)**3)).toFixed(1);if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)};
+
+/* ---------- entrances ---------- */
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;seen.unobserve(el);el.classList.add('seen');
+ if(el.closest('#hours'))roll();if(el.closest('#reviews')&&!still)count()}),{threshold:.15});
+all('.up').forEach(e=>seen.observe(e));
+}
+</script>
+</body>
+</html>
